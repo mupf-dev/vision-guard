@@ -7,7 +7,7 @@ analysed live by AI: objects, people, animals and vehicles are detected, tracked
 licence plates, pets). VisionGuard also remembers where things are ("Where is my remote?"). Rules decide what happens:
 snapshot, video clip from the RAM ring buffer, push notification to your phone, MQTT message or webhook.
 
-![Live view with detections](https://mupf-dev.github.io/vision-guard/img/live.webp)
+![Live view with detections](https://mupf-dev.github.io/vision-guard/assets/img/live.webp)
 
 > The user interface, notifications, reports and AI-agent answers are available in **English** (default) and
 > **German**; more languages can be added with plain translation files (see [Languages](#languages)).
