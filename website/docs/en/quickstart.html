@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quickstart · VisionGuard</title>
+<meta name="description" content="Start VisionGuard with Docker Compose – requirements, demo with simulated cameras, your own cameras and YouTube live streams.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VisionGuard">
+<meta property="og:title" content="Quickstart · VisionGuard">
+<meta property="og:description" content="Start VisionGuard with Docker Compose – requirements, demo with simulated cameras, your own cameras and YouTube live streams.">
+<meta property="og:image" content="https://mupf-dev.github.io/vision-guard/assets/img/live.webp">
+<meta property="og:locale" content="en_US">
+<meta name="theme-color" content="#0e1115">
+<link rel="canonical" href="../en/quickstart.html">
+<link rel="alternate" hreflang="de" href="../schnellstart.html">
+<link rel="alternate" hreflang="en" href="../en/quickstart.html">
+<link rel="alternate" hreflang="x-default" href="../schnellstart.html">
+<link rel="stylesheet" href="../assets/style.css?v=0a94926303">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="k-page">
+<a class="skip" href="#inhalt">Skip to content</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="../en/index.html" aria-label="VisionGuard (KI-Videoanalyse) – Home">
+      <svg class="logo" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="6" class="logo-bg"/><path d="M16 26s8-4 8-10V9l-8-3-8 3v7c0 6 8 10 8 10z" class="logo-wire" fill="none" style="stroke-width:2.2" stroke-linejoin="round"/><path d="m12.5 16 2.5 2.5 4.5-4.5" class="logo-wire" fill="none" style="stroke-width:2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-text"><span class="brand-name">VisionGuard</span><span class="brand-sub">KI-Videoanalyse</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="hauptnav">Menu</button>
+    <nav id="hauptnav" class="mainnav" aria-label="Main navigation"><ul><li><a href="../en/index.html">Home</a></li><li><a href="../en/features.html">Features</a></li><li><a href="../en/interface.html">Interface</a></li><li><a href="../en/ai-agents.html">AI agents</a></li><li><a href="../en/security.html">Security</a></li><li><a href="../en/docs/index.html">Docs</a></li><li><a href="../en/quickstart.html" aria-current="page">Quickstart</a></li><li><a href="../en/contribute.html">Contribute</a></li></ul></nav>
+    <div class="tools">
+      <form class="search" role="search" action="../en/search.html" method="get">
+        <label for="q" class="sr-only">Search</label>
+        <input id="q" name="q" type="search" placeholder="Search …" autocomplete="off">
+      </form>
+      <a class="lang-switch" href="../schnellstart.html" hreflang="de" lang="de" aria-label="Deutsche Fassung dieser Seite"><span aria-hidden="true">DE</span><span class="lang-long" aria-hidden="true">Deutsch</span></a>
+    </div>
+  </div>
+</header>
+<main id="inhalt" tabindex="-1">
+<header class="page-head"><div class="wrap"><p class="eyebrow">KI-Videoanalyse</p><h1>Quickstart</h1><p class="lead">Start VisionGuard with Docker Compose – requirements, demo with simulated cameras, your own cameras and YouTube live streams.</p></div></header><div class="page with-toc"><nav class="toc" aria-label="Contents of this page"><p class="toc-title">On this page</p><ol><li><a href="#voraussetzungen">Requirements</a></li><li><a href="#starten">Start</a></li><li><a href="#kamera">Adding your own camera</a></li><li><a href="#youtube">YouTube live streams</a></li><li><a href="#leistung">Performance</a></li><li><a href="#weiter">Next</a></li></ol></nav><div class="content"><article class="doc"><h2 id="voraussetzungen">Requirements<a class="anchor" href="#voraussetzungen" aria-label="Link to this section">#</a></h2>
+<ul><li>Docker with Compose v2</li><li>NVIDIA GPU with the <a href="https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/" rel="noopener">NVIDIA Container Toolkit</a>; <code>docker run --rm --gpus all nvidia/cuda:12.4.1-base-ubuntu22.04 nvidia-smi</code> must work. The worker image uses <strong>CUDA 12.4</strong>, the driver must be version 550 or later.</li><li>About 15 GB of disk space for images and about 400 MB for models (downloaded into the <code>models</code> volume on first start)</li></ul>
+<h2 id="starten">Start<a class="anchor" href="#starten" aria-label="Link to this section">#</a></h2>
+<pre><span class="code-lang">sh</span><code class="lang-sh">git clone https://github.com/mupf-dev/vision-guard.git
+cd vision-guard
+cp .env.example .env              # set admin password and SECRET_KEY: SECRET_KEY=$(openssl rand -hex 32)
+./testcam/download-videos.sh      # only needed for the demo cameras
+docker compose up -d --build</code></pre>
+<p>The interface runs at <strong>http://localhost:8080</strong> (login from <code>.env</code>, default <code>admin</code> / <code>admin</code>).</p>
+<p>On first start the backend creates two demo cameras and two example rules (<code>DEMO_CAMERAS=1</code>). Without the demo: set <code>DEMO_CAMERAS=0</code> and <code>COMPOSE_PROFILES=</code> in <code>.env</code>. With <code>COMPOSE_PROFILES=demo,vlm</code> the vision model for “Ask the camera” and image sensors starts as well.</p>
+<h2 id="kamera">Adding your own camera<a class="anchor" href="#kamera" aria-label="Link to this section">#</a></h2>
+<p><em>Administration → Cameras → Add camera:</em></p>
+<ul><li><strong>URL:</strong> main stream for live view, snapshots and clips, e.g. for Reolink <code>rtsp://user:pass@192.0.2.10:554/h264Preview_01_main</code></li><li><strong>Detect URL</strong> (recommended): low-resolution sub stream for the AI, e.g. <code>…/h264Preview_01_sub</code>. This saves a lot of CPU for decoding when you run many cameras.</li></ul>
+<h2 id="youtube">YouTube live streams<a class="anchor" href="#youtube" aria-label="Link to this section">#</a></h2>
+<p>A YouTube live link can be used as camera URL as well, for example public city or traffic webcams. The backend only resolves the current stream address with <code>yt-dlp</code>; the video is analysed live and <strong>not stored</strong>. For public webcams, switch off face and licence plate recognition (GDPR).</p>
+<h2 id="leistung">Performance<a class="anchor" href="#leistung" aria-label="Link to this section">#</a></h2>
+<p>Measured on an RTX 4080 Laptop GPU: 16 cameras × 5 frames/s, i.e. 80 frames/s in total, at 20–35 % GPU load, 1.9 GB of video memory and about 4.3 GB of RAM. With high-resolution cameras, CPU decoding becomes the bottleneck – use a sub stream as detect URL.</p>
+<h2 id="weiter">Next<a class="anchor" href="#weiter" aria-label="Link to this section">#</a></h2>
+<ul><li>All settings in <code>.env</code>: <a href="docs/configuration.html">Configuration</a></li><li>Structure and services: <a href="docs/architecture.html">Architecture</a></li><li>Connect AI agents: <a href="ai-agents.html">AI agents</a></li></ul></article></div></div>
+</main>
+<footer class="site-footer">
+  <div class="bar">
+    <div class="foot-brand"><svg class="logo" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="6" class="logo-bg"/><path d="M16 26s8-4 8-10V9l-8-3-8 3v7c0 6 8 10 8 10z" class="logo-wire" fill="none" style="stroke-width:2.2" stroke-linejoin="round"/><path d="m12.5 16 2.5 2.5 4.5-4.5" class="logo-wire" fill="none" style="stroke-width:2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><p><strong>VisionGuard</strong> (KI-Videoanalyse) – Self-hosted AI video analytics for network cameras – live on your own GPU, without continuous recording and without a cloud. One docker compose up for the whole stack.</p></div>
+    <p>Documentation under <a href="https://creativecommons.org/licenses/by/4.0/deed.en" rel="license noopener">CC BY 4.0</a>, code under AGPL-3.0-or-later. No cookies, no tracking, no third-party resources.</p>
+    <nav aria-label="Legal and service"><p><a href="../en/contribute.html#license">License</a> · <a href="../en/contribute.html#security">Report a vulnerability</a> · <a href="https://github.com/mupf-dev/vision-guard" rel="noopener">Source code</a> · <a href="../en/search.html">Search</a> · <a href="../en/legal-notice.html">Legal notice</a> · <a href="../en/privacy.html">Privacy policy</a></p></nav>
+  </div>
+</footer>
+<script src="../assets/site.js?v=96e623e7dd" defer></script>
+</body>
+</html>

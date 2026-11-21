@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Die Oberfläche · VisionGuard</title>
+<meta name="description" content="Rundgang durch die Weboberfläche von VisionGuard – Live-Ansicht, Ereignisse, Identitäten, Gegenstände, Zeitmaschine, Regeln, Sensoren, Verwaltung und Handyansicht.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VisionGuard">
+<meta property="og:title" content="Die Oberfläche · VisionGuard">
+<meta property="og:description" content="Rundgang durch die Weboberfläche von VisionGuard – Live-Ansicht, Ereignisse, Identitäten, Gegenstände, Zeitmaschine, Regeln, Sensoren, Verwaltung und Handyansicht.">
+<meta property="og:image" content="https://mupf-dev.github.io/vision-guard/assets/img/live.webp">
+<meta property="og:locale" content="de_DE">
+<meta name="theme-color" content="#0e1115">
+<link rel="canonical" href="oberflaeche.html">
+<link rel="alternate" hreflang="de" href="oberflaeche.html">
+<link rel="alternate" hreflang="en" href="en/interface.html">
+<link rel="alternate" hreflang="x-default" href="oberflaeche.html">
+<link rel="stylesheet" href="assets/style.css?v=0a94926303">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="k-wide">
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="index.html" aria-label="VisionGuard (KI-Videoanalyse) – Startseite">
+      <svg class="logo" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="6" class="logo-bg"/><path d="M16 26s8-4 8-10V9l-8-3-8 3v7c0 6 8 10 8 10z" class="logo-wire" fill="none" style="stroke-width:2.2" stroke-linejoin="round"/><path d="m12.5 16 2.5 2.5 4.5-4.5" class="logo-wire" fill="none" style="stroke-width:2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-text"><span class="brand-name">VisionGuard</span><span class="brand-sub">KI-Videoanalyse</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="hauptnav">Menü</button>
+    <nav id="hauptnav" class="mainnav" aria-label="Hauptnavigation"><ul><li><a href="index.html">Start</a></li><li><a href="funktionen.html">Funktionen</a></li><li><a href="oberflaeche.html" aria-current="page">Oberfläche</a></li><li><a href="ki-agenten.html">KI-Agenten</a></li><li><a href="sicherheit.html">Sicherheit</a></li><li><a href="doku/index.html">Doku</a></li><li><a href="schnellstart.html">Schnellstart</a></li><li><a href="mitmachen.html">Mitmachen</a></li></ul></nav>
+    <div class="tools">
+      <form class="search" role="search" action="suche.html" method="get">
+        <label for="q" class="sr-only">Suche</label>
+        <input id="q" name="q" type="search" placeholder="Suchen …" autocomplete="off">
+      </form>
+      <a class="lang-switch" href="en/interface.html" hreflang="en" lang="en" aria-label="English version of this page"><span aria-hidden="true">EN</span><span class="lang-long" aria-hidden="true">English</span></a>
+    </div>
+  </div>
+</header>
+<main id="inhalt" tabindex="-1">
+<header class="page-head"><div class="wrap"><p class="eyebrow">KI-Videoanalyse</p><h1>Die Oberfläche</h1><p class="lead">Rundgang durch die Weboberfläche von VisionGuard – Live-Ansicht, Ereignisse, Identitäten, Gegenstände, Zeitmaschine, Regeln, Sensoren, Verwaltung und Handyansicht.</p></div></header><div class="page"><div class="content"><article class="doc"><p class="shot-intro">Ein Rundgang durch die Weboberfläche, aufgenommen mit den Demodaten, die dem Frontend beiliegen – es sind keine echten Personen zu sehen. Ein Klick auf ein Bild öffnet die große Fassung. Die Oberfläche gibt es auf Englisch und Deutsch; die Aufnahmen zeigen die englische Fassung.</p>
+<h2 id="live">Live-Ansicht<a class="anchor" href="#live" aria-label="Link zu diesem Abschnitt">#</a></h2>
+<figure class="shot">
+  <a href="assets/img/live.webp"><img src="assets/img/live.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Live-Ansicht: Kacheln mit Erkennungen, Zonen und einem Live-Ereignisstrom."></a>
+  <figcaption><strong>Live-Ansicht.</strong> Kacheln mit Erkennungen, Zonen und einem Live-Ereignisstrom.</figcaption>
+</figure>
+<h2 id="rundgang">Rundgang<a class="anchor" href="#rundgang" aria-label="Link zu diesem Abschnitt">#</a></h2>
+<div class="shot-grid">
+<figure class="shot">
+  <a href="assets/img/live-fokus.webp"><img src="assets/img/live-fokus-sm.webp" width="720" height="450" loading="lazy" decoding="async" alt="Kamera im Fokus: Einzelne Kamera mit Overlays, letzten Ereignissen und PTZ-Steuerkreuz – die aktuelle Ansicht als Grundstellung oder benannte Position speichern."></a>
+  <figcaption><strong>Kamera im Fokus.</strong> Einzelne Kamera mit Overlays, letzten Ereignissen und PTZ-Steuerkreuz – die aktuelle Ansicht als Grundstellung oder benannte Position speichern.</figcaption>
+</figure>
+<figure class="shot">
+  <a href="assets/img/notfall.webp"><img src="assets/img/notfall-sm.webp" width="720" height="450" loading="lazy" decoding="async" alt="Notfallbanner: Eine am Boden liegende Person löst eine wiederholte Meldung aus, bis jemand sie bestätigt."></a>
+  <figcaption><strong>Notfallbanner.</strong> Eine am Boden liegende Person löst eine wiederholte Meldung aus, bis jemand sie bestätigt.</figcaption>
+</figure>
+<figure class="shot">
+  <a href="assets/img/ereignisse.webp"><img src="assets/img/ereignisse-sm.webp" width="720" height="450" loading="lazy" decoding="async" alt="Ereignisse: Jedes verfolgte Objekt wird ein Ereignis mit Vorschaubild, Identität, Zonen, Regeln, Schnappschuss und Clip."></a>
+  <figcaption><strong>Ereignisse.</strong> Jedes verfolgte Objekt wird ein Ereignis mit Vorschaubild, Identität, Zonen, Regeln, Schnappschuss und Clip.</figcaption>
+</figure>
+<figure class="shot">
+  <a href="assets/img/identitaeten.webp"><img src="assets/img/identitaeten-sm.webp" width="720" height="450" loading="lazy" decoding="async" alt="Identitäten: Gesichter, Kennzeichen und Haustiere – benennen, Bruchstücke gesammelt zusammenführen oder den Nachtlauf machen lassen."></a>
+  <figcaption><strong>Identitäten.</strong> Gesichter, Kennzeichen und Haustiere – benennen, Bruchstücke gesammelt zusammenführen oder den Nachtlauf machen lassen.</figcaption>
+</figure>
+<figure class="shot">
+  <a href="assets/img/gegenstaende.webp"><img src="assets/img/gegenstaende-sm.webp" width="720" height="450" loading="lazy" decoding="async" alt="Gegenstände: Inventar mit offenem Vokabular je Raum: was zu sehen ist, wo es wahrscheinlich liegt und seit wann."></a>
+  <figcaption><strong>Gegenstände.</strong> Inventar mit offenem Vokabular je Raum: was zu sehen ist, wo es wahrscheinlich liegt und seit wann.</figcaption>
+</figure>
+<figure class="shot">
+  <a href="assets/img/zeitmaschine.webp"><img src="assets/img/zeitmaschine-sm.webp" width="720" height="450" loading="lazy" decoding="async" alt="Zeitmaschine: Das Bildgedächtnis in eigenen Worten durchsuchen und Zeiträume mit Filmstreifen erhalten."></a>
+  <figcaption><strong>Zeitmaschine.</strong> Das Bildgedächtnis in eigenen Worten durchsuchen und Zeiträume mit Filmstreifen erhalten.</figcaption>
+</figure>
+<figure class="shot">
+  <a href="assets/img/anwesenheit.webp"><img src="assets/img/anwesenheit-sm.webp" width="720" height="450" loading="lazy" decoding="async" alt="Anwesenheit: Wer gerade wo ist – über Gesicht, Tiererkennung oder Wiedererkennung über Kameras hinweg."></a>
+  <figcaption><strong>Anwesenheit.</strong> Wer gerade wo ist – über Gesicht, Tiererkennung oder Wiedererkennung über Kameras hinweg.</figcaption>
+</figure>
+<figure class="shot">
+  <a href="assets/img/tiere.webp"><img src="assets/img/tiere-sm.webp" width="720" height="450" loading="lazy" decoding="async" alt="Tiertagebuch: Besuche an Futter, Wasser und Katzenklo je Tier, verglichen mit dem üblichen Bereich."></a>
+  <figcaption><strong>Tiertagebuch.</strong> Besuche an Futter, Wasser und Katzenklo je Tier, verglichen mit dem üblichen Bereich.</figcaption>
+</figure>
+<figure class="shot">
+  <a href="assets/img/vorraete.webp"><img src="assets/img/vorraete-sm.webp" width="720" height="450" loading="lazy" decoding="async" alt="Vorräte und Einkaufsliste: Virtuelle Sensoren beobachten Vorräte; was leer ist, landet auf der Einkaufsliste."></a>
+  <figcaption><strong>Vorräte und Einkaufsliste.</strong> Virtuelle Sensoren beobachten Vorräte; was leer ist, landet auf der Einkaufsliste.</figcaption>
+</figure>
+<figure class="shot">
+  <a href="assets/img/bestaetigen.webp"><img src="assets/img/bestaetigen-sm.webp" width="720" height="450" loading="lazy" decoding="async" alt="Bitte bestätigen: Unsichere Erkennungen werden zu kurzen Ja/Nein-Fragen – beantwortet in der Oberfläche, per Push oder von einem KI-Agenten."></a>
+  <figcaption><strong>Bitte bestätigen.</strong> Unsichere Erkennungen werden zu kurzen Ja/Nein-Fragen – beantwortet in der Oberfläche, per Push oder von einem KI-Agenten.</figcaption>
+</figure>
+<figure class="shot">
+  <a href="assets/img/hinweise.webp"><img src="assets/img/hinweise-sm.webp" width="720" height="450" loading="lazy" decoding="async" alt="Benachrichtigungen: Regeltreffer, Kamerazustand und Erinnerungen mit Zustellstatus der Push-Nachrichten."></a>
+  <figcaption><strong>Benachrichtigungen.</strong> Regeltreffer, Kamerazustand und Erinnerungen mit Zustellstatus der Push-Nachrichten.</figcaption>
+</figure>
+<figure class="shot">
+  <a href="assets/img/berichte.webp"><img src="assets/img/berichte-sm.webp" width="720" height="450" loading="lazy" decoding="async" alt="Tagesbericht: Eine Zusammenfassung des Tages: Personen, Fahrzeuge, Tiere, Gegenstände und Regeln – auf Wunsch von einem Sprachmodell formuliert."></a>
+  <figcaption><strong>Tagesbericht.</strong> Eine Zusammenfassung des Tages: Personen, Fahrzeuge, Tiere, Gegenstände und Regeln – auf Wunsch von einem Sprachmodell formuliert.</figcaption>
+</figure>
+<figure class="shot">
+  <a href="assets/img/regel-editor.webp"><img src="assets/img/regel-editor-sm.webp" width="720" height="450" loading="lazy" decoding="async" alt="Regeleditor: Wo, was und wann – mit Bedingungen, Zeitplänen, Abklingzeit und Aktionen."></a>
+  <figcaption><strong>Regeleditor.</strong> Wo, was und wann – mit Bedingungen, Zeitplänen, Abklingzeit und Aktionen.</figcaption>
+</figure>
+<figure class="shot">
+  <a href="assets/img/regeln.webp"><img src="assets/img/regeln-sm.webp" width="720" height="450" loading="lazy" decoding="async" alt="Regeln: Jede Regel liest sich wie ein Satz: „Wenn eine unbekannte Person die Zone Tor betritt → Schnappschuss, Clip, MQTT“."></a>
+  <figcaption><strong>Regeln.</strong> Jede Regel liest sich wie ein Satz: „Wenn eine unbekannte Person die Zone Tor betritt → Schnappschuss, Clip, MQTT“.</figcaption>
+</figure>
+<figure class="shot">
+  <a href="assets/img/sensoren.webp"><img src="assets/img/sensoren-sm.webp" width="720" height="450" loading="lazy" decoding="async" alt="Virtuelle Sensoren: Bildbereiche werden zu Schaltern: Helligkeit, Blinken, Referenzen, Anzahl, Füllstand oder eine Frage an das Vision-Modell."></a>
+  <figcaption><strong>Virtuelle Sensoren.</strong> Bildbereiche werden zu Schaltern: Helligkeit, Blinken, Referenzen, Anzahl, Füllstand oder eine Frage an das Vision-Modell.</figcaption>
+</figure>
+<figure class="shot">
+  <a href="assets/img/kameras.webp"><img src="assets/img/kameras-sm.webp" width="720" height="450" loading="lazy" decoding="async" alt="Kameras: Streams, Analyseparameter, Zonen, Gegenstände, Zustandsprüfung und PTZ je Kamera."></a>
+  <figcaption><strong>Kameras.</strong> Streams, Analyseparameter, Zonen, Gegenstände, Zustandsprüfung und PTZ je Kamera.</figcaption>
+</figure>
+<figure class="shot">
+  <a href="assets/img/statistik.webp"><img src="assets/img/statistik-sm.webp" width="720" height="450" loading="lazy" decoding="async" alt="Statistik: Erkennungen je Stunde, Objektklasse und Kamera."></a>
+  <figcaption><strong>Statistik.</strong> Erkennungen je Stunde, Objektklasse und Kamera.</figcaption>
+</figure>
+<figure class="shot">
+  <a href="assets/img/system.webp"><img src="assets/img/system-sm.webp" width="720" height="450" loading="lazy" decoding="async" alt="System: Worker, GPU, Modelle und Verbindungen auf einen Blick."></a>
+  <figcaption><strong>System.</strong> Worker, GPU, Modelle und Verbindungen auf einen Blick.</figcaption>
+</figure>
+<figure class="shot">
+  <a href="assets/img/einstellungen.webp"><img src="assets/img/einstellungen-sm.webp" width="720" height="450" loading="lazy" decoding="async" alt="Einstellungen: Aufbewahrung, Erkennungsschwellen, Nachtlauf, Push-Ziele, Fernseher, MQTT und mehr."></a>
+  <figcaption><strong>Einstellungen.</strong> Aufbewahrung, Erkennungsschwellen, Nachtlauf, Push-Ziele, Fernseher, MQTT und mehr.</figcaption>
+</figure>
+</div>
+<h2 id="handy">Auf dem Handy<a class="anchor" href="#handy" aria-label="Link zu diesem Abschnitt">#</a></h2>
+<p>Die Oberfläche passt sich schmalen Bildschirmen an.</p>
+<div class="shot-grid" style="max-width:44rem">
+<figure class="shot">
+  <a href="assets/img/mobil-gegenstaende.webp"><img src="assets/img/mobil-gegenstaende-sm.webp" width="333" height="720" loading="lazy" decoding="async" alt="Gegenstände auf dem Handy"></a>
+  <figcaption><strong>Gegenstände auf dem Handy</strong></figcaption>
+</figure>
+<figure class="shot">
+  <a href="assets/img/mobil-identitaeten.webp"><img src="assets/img/mobil-identitaeten-sm.webp" width="333" height="720" loading="lazy" decoding="async" alt="Identitäten auf dem Handy"></a>
+  <figcaption><strong>Identitäten auf dem Handy</strong></figcaption>
+</figure>
+</div></article></div></div>
+</main>
+<footer class="site-footer">
+  <div class="bar">
+    <div class="foot-brand"><svg class="logo" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="6" class="logo-bg"/><path d="M16 26s8-4 8-10V9l-8-3-8 3v7c0 6 8 10 8 10z" class="logo-wire" fill="none" style="stroke-width:2.2" stroke-linejoin="round"/><path d="m12.5 16 2.5 2.5 4.5-4.5" class="logo-wire" fill="none" style="stroke-width:2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><p><strong>VisionGuard</strong> (KI-Videoanalyse) – Selbst gehostete KI-Videoanalyse für Netzwerkkameras – live auf der eigenen GPU, ohne Daueraufzeichnung und ohne Cloud. Ein docker compose up für den ganzen Stack.</p></div>
+    <p>Dokumentation unter <a href="https://creativecommons.org/licenses/by/4.0/deed.de" rel="license noopener">CC BY 4.0</a>, Code unter AGPL-3.0-or-later. Keine Cookies, kein Tracking, keine externen Ressourcen.</p>
+    <nav aria-label="Rechtliches und Service"><p><a href="mitmachen.html#lizenz">Lizenz</a> · <a href="mitmachen.html#sicherheit">Sicherheitslücke melden</a> · <a href="https://github.com/mupf-dev/vision-guard" rel="noopener">Quellcode</a> · <a href="suche.html">Suche</a> · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></p></nav>
+  </div>
+</footer>
+<script src="assets/site.js?v=96e623e7dd" defer></script>
+</body>
+</html>

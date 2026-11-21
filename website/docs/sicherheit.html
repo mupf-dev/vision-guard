@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Datenschutz &amp; Sicherheit · VisionGuard</title>
+<meta name="description" content="Privacy by Design in VisionGuard – lokale Verarbeitung, Umgang mit biometrischen Daten, Zugangsdaten, API-Schlüssel und Medienlinks.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VisionGuard">
+<meta property="og:title" content="Datenschutz &amp; Sicherheit · VisionGuard">
+<meta property="og:description" content="Privacy by Design in VisionGuard – lokale Verarbeitung, Umgang mit biometrischen Daten, Zugangsdaten, API-Schlüssel und Medienlinks.">
+<meta property="og:image" content="https://mupf-dev.github.io/vision-guard/assets/img/live.webp">
+<meta property="og:locale" content="de_DE">
+<meta name="theme-color" content="#0e1115">
+<link rel="canonical" href="sicherheit.html">
+<link rel="alternate" hreflang="de" href="sicherheit.html">
+<link rel="alternate" hreflang="en" href="en/security.html">
+<link rel="alternate" hreflang="x-default" href="sicherheit.html">
+<link rel="stylesheet" href="assets/style.css?v=0a94926303">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="k-page">
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="index.html" aria-label="VisionGuard (KI-Videoanalyse) – Startseite">
+      <svg class="logo" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="6" class="logo-bg"/><path d="M16 26s8-4 8-10V9l-8-3-8 3v7c0 6 8 10 8 10z" class="logo-wire" fill="none" style="stroke-width:2.2" stroke-linejoin="round"/><path d="m12.5 16 2.5 2.5 4.5-4.5" class="logo-wire" fill="none" style="stroke-width:2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-text"><span class="brand-name">VisionGuard</span><span class="brand-sub">KI-Videoanalyse</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="hauptnav">Menü</button>
+    <nav id="hauptnav" class="mainnav" aria-label="Hauptnavigation"><ul><li><a href="index.html">Start</a></li><li><a href="funktionen.html">Funktionen</a></li><li><a href="oberflaeche.html">Oberfläche</a></li><li><a href="ki-agenten.html">KI-Agenten</a></li><li><a href="sicherheit.html" aria-current="page">Sicherheit</a></li><li><a href="doku/index.html">Doku</a></li><li><a href="schnellstart.html">Schnellstart</a></li><li><a href="mitmachen.html">Mitmachen</a></li></ul></nav>
+    <div class="tools">
+      <form class="search" role="search" action="suche.html" method="get">
+        <label for="q" class="sr-only">Suche</label>
+        <input id="q" name="q" type="search" placeholder="Suchen …" autocomplete="off">
+      </form>
+      <a class="lang-switch" href="en/security.html" hreflang="en" lang="en" aria-label="English version of this page"><span aria-hidden="true">EN</span><span class="lang-long" aria-hidden="true">English</span></a>
+    </div>
+  </div>
+</header>
+<main id="inhalt" tabindex="-1">
+<header class="page-head"><div class="wrap"><p class="eyebrow">KI-Videoanalyse</p><h1>Datenschutz &amp; Sicherheit</h1><p class="lead">Privacy by Design in VisionGuard – lokale Verarbeitung, Umgang mit biometrischen Daten, Zugangsdaten, API-Schlüssel und Medienlinks.</p></div></header><div class="page with-toc"><nav class="toc" aria-label="Inhalt dieser Seite"><p class="toc-title">Auf dieser Seite</p><ol><li><a href="#lokal">Läuft auf deiner Hardware</a></li><li><a href="#biometrie">Biometrische Daten</a></li><li><a href="#zugang">Zugangsdaten und Schlüssel</a></li><li><a href="#mqtt">MQTT</a></li><li><a href="#internet">Betrieb im Internet</a></li><li><a href="#melden">Sicherheitslücke melden</a></li></ol></nav><div class="content"><article class="doc"><p>VisionGuard verarbeitet Bilder aus Wohnungen, Häusern und Grundstücken. Deshalb ist es so gebaut, dass möglichst wenig gespeichert wird und nichts ungefragt das eigene Netz verlässt.</p>
+<h2 id="lokal">Läuft auf deiner Hardware<a class="anchor" href="#lokal" aria-label="Link zu diesem Abschnitt">#</a></h2>
+<ul><li>Alle Dienste laufen in Docker auf deinem Rechner. Cloud-Modelle sind je Kamera <strong>ausdrücklich einzuschalten</strong>; standardmäßig verlässt nichts dein Netz.</li><li><strong>Keine Daueraufzeichnung:</strong> Clips entstehen nur aus einem RAM-Ringpuffer, wenn eine Regel auslöst.</li><li>Die Zeitmaschine speichert nur Bildmerkmale und kleine Vorschaubilder, kein Video – und nur für Kameras, bei denen sie eingeschaltet ist.</li></ul>
+<h2 id="biometrie">Biometrische Daten<a class="anchor" href="#biometrie" aria-label="Link zu diesem Abschnitt">#</a></h2>
+<ul><li>Gesichtserkennung verarbeitet <strong>biometrische Daten</strong> (Art. 9 DSGVO). Die Identifikation lässt sich je Kamera abschalten; Aufbewahrungsfristen stehen unter <em>Verwaltung → Einstellungen</em>.</li><li>Die <strong>Wiedererkennung über Kameras hinweg</strong> (Anwesenheit ohne Gesicht) bleibt nur im Speicher und läuft automatisch ab.</li><li>Bei öffentlichen Webcams (z. B. YouTube-Livestreams) Gesichts- und Kennzeichenerkennung für diese Kamera abschalten.</li></ul>
+<h2 id="zugang">Zugangsdaten und Schlüssel<a class="anchor" href="#zugang" aria-label="Link zu diesem Abschnitt">#</a></h2>
+<ul><li><strong>Kamera-Zugangsdaten bleiben im Backend:</strong> in der API maskiert, nie an den Worker weitergegeben, nie protokolliert.</li><li><strong>Medien</strong> (Schnappschüsse, Clips, Vorschaubilder) gehen nur als <strong>signierte, ablaufende Links</strong> hinaus.</li><li><strong>API-Schlüssel</strong> haben die Rechte <code>read</code> oder <code>write</code>, werden nur einmal angezeigt und lassen sich widerrufen.</li><li>Einstellungen mit Außenwirkung (Push-Ziele, Sprachmodell, Standort, Berichtsversand, öffentliche Adresse) lassen sich nur nach Anmeldung im Browser ändern, nicht per API-Schlüssel.</li><li><strong>Anmeldung</strong> mit begrenzten Fehlversuchen (höchstens 5 pro Minute und IP). Mit einem schwachen Passwort ist die Anmeldung nur aus privaten Netzen möglich. <code>SECRET_KEY</code> muss mindestens 32 Zeichen lang sein, sonst startet das Backend nicht.</li><li>Die API-Dokumentation unter <code>/api/docs</code> ist standardmäßig nur mit Anmeldung oder API-Schlüssel erreichbar.</li></ul>
+<h2 id="mqtt">MQTT<a class="anchor" href="#mqtt" aria-label="Link zu diesem Abschnitt">#</a></h2>
+<p>Der Broker hat zwei Zugänge: intern im Docker-Netz mit vollem Zugriff, nach außen ein eigener Port, der <strong>nur lesen</strong> darf. Home Assistant und andere Systeme sehen Ereignisse, Zähler und Sensoren, können aber nichts auslösen.</p>
+<h2 id="internet">Betrieb im Internet<a class="anchor" href="#internet" aria-label="Link zu diesem Abschnitt">#</a></h2>
+<p>Port 8080 nicht direkt freigeben. Einen Reverse-Proxy mit TLS oder einen Tunnel davorsetzen – Einzelheiten unter <a href="ki-agenten.html#zugriff">KI-Agenten › Zugriff von außen</a>.</p>
+<h2 id="melden">Sicherheitslücke melden<a class="anchor" href="#melden" aria-label="Link zu diesem Abschnitt">#</a></h2>
+<p>Bitte nicht als öffentliches Issue, sondern über die private Meldefunktion des Repositorys – siehe <a href="mitmachen.html#sicherheit">Mitmachen</a>.</p></article></div></div>
+</main>
+<footer class="site-footer">
+  <div class="bar">
+    <div class="foot-brand"><svg class="logo" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="6" class="logo-bg"/><path d="M16 26s8-4 8-10V9l-8-3-8 3v7c0 6 8 10 8 10z" class="logo-wire" fill="none" style="stroke-width:2.2" stroke-linejoin="round"/><path d="m12.5 16 2.5 2.5 4.5-4.5" class="logo-wire" fill="none" style="stroke-width:2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><p><strong>VisionGuard</strong> (KI-Videoanalyse) – Selbst gehostete KI-Videoanalyse für Netzwerkkameras – live auf der eigenen GPU, ohne Daueraufzeichnung und ohne Cloud. Ein docker compose up für den ganzen Stack.</p></div>
+    <p>Dokumentation unter <a href="https://creativecommons.org/licenses/by/4.0/deed.de" rel="license noopener">CC BY 4.0</a>, Code unter AGPL-3.0-or-later. Keine Cookies, kein Tracking, keine externen Ressourcen.</p>
+    <nav aria-label="Rechtliches und Service"><p><a href="mitmachen.html#lizenz">Lizenz</a> · <a href="mitmachen.html#sicherheit">Sicherheitslücke melden</a> · <a href="https://github.com/mupf-dev/vision-guard" rel="noopener">Quellcode</a> · <a href="suche.html">Suche</a> · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></p></nav>
+  </div>
+</footer>
+<script src="assets/site.js?v=96e623e7dd" defer></script>
+</body>
+</html>

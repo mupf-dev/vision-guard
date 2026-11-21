@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contribute · VisionGuard</title>
+<meta name="description" content="Report bugs, contribute translations, licences of code, models and test videos, report vulnerabilities.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VisionGuard">
+<meta property="og:title" content="Contribute · VisionGuard">
+<meta property="og:description" content="Report bugs, contribute translations, licences of code, models and test videos, report vulnerabilities.">
+<meta property="og:image" content="https://mupf-dev.github.io/vision-guard/assets/img/live.webp">
+<meta property="og:locale" content="en_US">
+<meta name="theme-color" content="#0e1115">
+<link rel="canonical" href="../en/contribute.html">
+<link rel="alternate" hreflang="de" href="../mitmachen.html">
+<link rel="alternate" hreflang="en" href="../en/contribute.html">
+<link rel="alternate" hreflang="x-default" href="../mitmachen.html">
+<link rel="stylesheet" href="../assets/style.css?v=0a94926303">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="k-page">
+<a class="skip" href="#inhalt">Skip to content</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="../en/index.html" aria-label="VisionGuard (KI-Videoanalyse) – Home">
+      <svg class="logo" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="6" class="logo-bg"/><path d="M16 26s8-4 8-10V9l-8-3-8 3v7c0 6 8 10 8 10z" class="logo-wire" fill="none" style="stroke-width:2.2" stroke-linejoin="round"/><path d="m12.5 16 2.5 2.5 4.5-4.5" class="logo-wire" fill="none" style="stroke-width:2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-text"><span class="brand-name">VisionGuard</span><span class="brand-sub">KI-Videoanalyse</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="hauptnav">Menu</button>
+    <nav id="hauptnav" class="mainnav" aria-label="Main navigation"><ul><li><a href="../en/index.html">Home</a></li><li><a href="../en/features.html">Features</a></li><li><a href="../en/interface.html">Interface</a></li><li><a href="../en/ai-agents.html">AI agents</a></li><li><a href="../en/security.html">Security</a></li><li><a href="../en/docs/index.html">Docs</a></li><li><a href="../en/quickstart.html">Quickstart</a></li><li><a href="../en/contribute.html" aria-current="page">Contribute</a></li></ul></nav>
+    <div class="tools">
+      <form class="search" role="search" action="../en/search.html" method="get">
+        <label for="q" class="sr-only">Search</label>
+        <input id="q" name="q" type="search" placeholder="Search …" autocomplete="off">
+      </form>
+      <a class="lang-switch" href="../mitmachen.html" hreflang="de" lang="de" aria-label="Deutsche Fassung dieser Seite"><span aria-hidden="true">DE</span><span class="lang-long" aria-hidden="true">Deutsch</span></a>
+    </div>
+  </div>
+</header>
+<main id="inhalt" tabindex="-1">
+<header class="page-head"><div class="wrap"><p class="eyebrow">KI-Videoanalyse</p><h1>Contribute</h1><p class="lead">Report bugs, contribute translations, licences of code, models and test videos, report vulnerabilities.</p></div></header><div class="page with-toc"><nav class="toc" aria-label="Contents of this page"><p class="toc-title">On this page</p><ol><li><a href="#contribute">Contribute</a></li><li><a href="#translate">Translate</a></li><li><a href="#license">License</a></li><li><a href="#security">Report a vulnerability</a></li></ol></nav><div class="content"><article class="doc"><h2 id="contribute">Contribute<a class="anchor" href="#contribute" aria-label="Link to this section">#</a></h2>
+<p>Please report bugs and ideas as an <a href="https://github.com/mupf-dev/vision-guard/issues" rel="noopener">issue</a> in the repository. Notes for developers and AI agents are in <code>AGENTS.md</code>, the interfaces between the services in <code>CONTRACT.md</code> (both in German). Interfaces are changed only through <code>CONTRACT.md</code>; all affected services are then updated.</p>
+<h2 id="translate">Translate<a class="anchor" href="#translate" aria-label="Link to this section">#</a></h2>
+<p>Adding a language needs no code changes beyond registering it:</p>
+<ol><li>Copy <code>frontend/src/i18n/locales/en</code>, <code>backend/app/locales/en</code> and <code>mcp/locales/en.json</code> and translate them.</li><li>Add the language to <code>frontend/src/i18n/locales/index.ts</code>.</li></ol>
+<p>Missing strings fall back to English.</p>
+<h2 id="license">License<a class="anchor" href="#license" aria-label="Link to this section">#</a></h2>
+<p>VisionGuard is free software under the <a href="https://github.com/mupf-dev/vision-guard/blob/main/LICENSE" rel="noopener">GNU Affero General Public License v3.0</a>. If you run a modified version as a network service, you must offer its source code to its users.</p>
+<p>Model weights and test videos are not part of this licence and keep their own:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Component</th><th scope="col">Licence</th></tr></thead><tbody><tr><td>Ultralytics YOLO11</td><td>AGPL-3.0</td></tr><tr><td>InsightFace weights <code>buffalo_l</code></td><td><strong>non-commercial</strong> use only</td></tr><tr><td>Test videos (Intel IoT DevKit sample-videos)</td><td>CC BY 4.0</td></tr></tbody></table></div>
+<p>The texts of this website are licensed under CC BY 4.0.</p>
+<h2 id="security">Report a vulnerability<a class="anchor" href="#security" aria-label="Link to this section">#</a></h2>
+<p>Please do not open a public issue; use the repository's private reporting (security advisories).</p></article></div></div>
+</main>
+<footer class="site-footer">
+  <div class="bar">
+    <div class="foot-brand"><svg class="logo" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="6" class="logo-bg"/><path d="M16 26s8-4 8-10V9l-8-3-8 3v7c0 6 8 10 8 10z" class="logo-wire" fill="none" style="stroke-width:2.2" stroke-linejoin="round"/><path d="m12.5 16 2.5 2.5 4.5-4.5" class="logo-wire" fill="none" style="stroke-width:2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><p><strong>VisionGuard</strong> (KI-Videoanalyse) – Self-hosted AI video analytics for network cameras – live on your own GPU, without continuous recording and without a cloud. One docker compose up for the whole stack.</p></div>
+    <p>Documentation under <a href="https://creativecommons.org/licenses/by/4.0/deed.en" rel="license noopener">CC BY 4.0</a>, code under AGPL-3.0-or-later. No cookies, no tracking, no third-party resources.</p>
+    <nav aria-label="Legal and service"><p><a href="../en/contribute.html#license">License</a> · <a href="../en/contribute.html#security">Report a vulnerability</a> · <a href="https://github.com/mupf-dev/vision-guard" rel="noopener">Source code</a> · <a href="../en/search.html">Search</a> · <a href="../en/legal-notice.html">Legal notice</a> · <a href="../en/privacy.html">Privacy policy</a></p></nav>
+  </div>
+</footer>
+<script src="../assets/site.js?v=96e623e7dd" defer></script>
+</body>
+</html>

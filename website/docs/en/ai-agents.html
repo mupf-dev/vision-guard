@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI agents · VisionGuard</title>
+<meta name="description" content="VisionGuard as an MCP server – setup with an API key, the 23 tools and notes on access from outside.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VisionGuard">
+<meta property="og:title" content="AI agents · VisionGuard">
+<meta property="og:description" content="VisionGuard as an MCP server – setup with an API key, the 23 tools and notes on access from outside.">
+<meta property="og:image" content="https://mupf-dev.github.io/vision-guard/assets/img/live.webp">
+<meta property="og:locale" content="en_US">
+<meta name="theme-color" content="#0e1115">
+<link rel="canonical" href="../en/ai-agents.html">
+<link rel="alternate" hreflang="de" href="../ki-agenten.html">
+<link rel="alternate" hreflang="en" href="../en/ai-agents.html">
+<link rel="alternate" hreflang="x-default" href="../ki-agenten.html">
+<link rel="stylesheet" href="../assets/style.css?v=0a94926303">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="k-page">
+<a class="skip" href="#inhalt">Skip to content</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="../en/index.html" aria-label="VisionGuard (KI-Videoanalyse) – Home">
+      <svg class="logo" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="6" class="logo-bg"/><path d="M16 26s8-4 8-10V9l-8-3-8 3v7c0 6 8 10 8 10z" class="logo-wire" fill="none" style="stroke-width:2.2" stroke-linejoin="round"/><path d="m12.5 16 2.5 2.5 4.5-4.5" class="logo-wire" fill="none" style="stroke-width:2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-text"><span class="brand-name">VisionGuard</span><span class="brand-sub">KI-Videoanalyse</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="hauptnav">Menu</button>
+    <nav id="hauptnav" class="mainnav" aria-label="Main navigation"><ul><li><a href="../en/index.html">Home</a></li><li><a href="../en/features.html">Features</a></li><li><a href="../en/interface.html">Interface</a></li><li><a href="../en/ai-agents.html" aria-current="page">AI agents</a></li><li><a href="../en/security.html">Security</a></li><li><a href="../en/docs/index.html">Docs</a></li><li><a href="../en/quickstart.html">Quickstart</a></li><li><a href="../en/contribute.html">Contribute</a></li></ul></nav>
+    <div class="tools">
+      <form class="search" role="search" action="../en/search.html" method="get">
+        <label for="q" class="sr-only">Search</label>
+        <input id="q" name="q" type="search" placeholder="Search …" autocomplete="off">
+      </form>
+      <a class="lang-switch" href="../ki-agenten.html" hreflang="de" lang="de" aria-label="Deutsche Fassung dieser Seite"><span aria-hidden="true">DE</span><span class="lang-long" aria-hidden="true">Deutsch</span></a>
+    </div>
+  </div>
+</header>
+<main id="inhalt" tabindex="-1">
+<header class="page-head"><div class="wrap"><p class="eyebrow">KI-Videoanalyse</p><h1>AI agents</h1><p class="lead">VisionGuard as an MCP server – setup with an API key, the 23 tools and notes on access from outside.</p></div></header><div class="page with-toc"><nav class="toc" aria-label="Contents of this page"><p class="toc-title">On this page</p><ol><li><a href="#einrichten">Setup</a></li><li><a href="#werkzeuge">Tools</a></li><li><a href="#zugriff">Access from outside</a></li></ol></nav><div class="content"><article class="doc"><p>The <code>mcp</code> service exposes VisionGuard as a <a href="https://modelcontextprotocol.io" rel="noopener">Model Context Protocol</a> server (Streamable HTTP). AI assistants can then answer questions like “Where is my remote?”, “What changed since this morning?” or “Is someone at the door?”.</p>
+<h2 id="einrichten">Setup<a class="anchor" href="#einrichten" aria-label="Link to this section">#</a></h2>
+<ul><li><strong>URL:</strong> <code>http://&lt;host&gt;:8080/mcp</code> (via nginx; internally <code>http://mcp:8100/mcp</code>)</li><li><strong>API key:</strong> create one under <em>Administration → API access</em>. Scope <code>read</code> is enough for all reading tools; tools with side effects (marked ✎ below) need <code>write</code>. The key is shown only once and can be revoked there at any time. Without a valid key <code>/mcp</code> answers 401.</li></ul>
+<p>Example for Claude Code:</p>
+<pre><span class="code-lang">sh</span><code class="lang-sh">claude mcp add --transport http visionguard http://localhost:8080/mcp \
+  --header "Authorization: Bearer $VG_API_KEY"</code></pre>
+<p>Example for clients with a JSON configuration (<code>mcpServers</code>):</p>
+<pre><span class="code-lang">json</span><code class="lang-json">{
+  "mcpServers": {
+    "visionguard": {
+      "type": "http",
+      "url": "https://vg.example.org/mcp",
+      "headers": { "Authorization": "Bearer vgt_…" }
+    }
+  }
+}</code></pre>
+<p>Self-test in the container: <code>docker compose exec -e VG_API_KEY=vgt_… mcp python selftest.py</code> checks the 401 without a key and that all tools are offered, and calls <code>list_cameras</code>, <code>find_object</code>, <code>who_is_where</code>, <code>what_changed</code> and <code>search_history</code>, among others.</p>
+<h2 id="werkzeuge">Tools<a class="anchor" href="#werkzeuge" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Tool</th><th scope="col">Purpose</th></tr></thead><tbody><tr><td><code>find_object(query)</code></td><td>find an item: “remote: currently visible in the living room, probably on the table, since 14:02”</td></tr><tr><td><code>list_visible_objects(…)</code></td><td>all currently visible items, per camera or room</td></tr><tr><td><code>get_object_history(item_id)</code></td><td>history of an item</td></tr><tr><td><code>list_cameras()</code></td><td>cameras with room and state</td></tr><tr><td><code>get_camera_snapshot(…)</code></td><td>current camera image (JPEG, max. 1600 px wide)</td></tr><tr><td><code>who_is_where()</code></td><td>which people and animals are visible where right now</td></tr><tr><td><code>search_history(query, …)</code></td><td>time machine: “Tue 14:03–14:21 in the hallway, 71 % match” with a signed preview</td></tr><tr><td><code>what_changed(since?, until?, …)</code></td><td>what has appeared, disappeared or moved since …</td></tr><tr><td><code>list_notifications(…)</code></td><td>latest notifications</td></tr><tr><td><code>get_camera_health(…)</code></td><td>image health of the cameras (covered, dark, …)</td></tr><tr><td><code>list_alerts(…)</code> / <code>acknowledge_alert(event_id)</code> ✎</td><td>show / acknowledge emergencies</td></tr><tr><td><code>list_open_questions()</code> / <code>answer_question(id, answer)</code> ✎</td><td>“please confirm” questions</td></tr><tr><td><code>get_pet_diary(pet?, days?)</code></td><td>pet diary</td></tr><tr><td><code>get_daily_report(date?)</code></td><td>stored daily report or a preview (the preview never uses a language model)</td></tr><tr><td><code>get_nightly_report(report_id?)</code></td><td>report of the nightly face run (read-only)</td></tr><tr><td><code>ask_camera(question, …)</code></td><td>ask about the current image (local vision model; at most 12 questions per hour via API keys)</td></tr><tr><td><code>list_sensors(…)</code> / <code>get_sensor(…)</code></td><td>virtual sensors and supplies</td></tr><tr><td><code>get_shopping_list()</code> / <code>add_to_shopping_list(name)</code> ✎</td><td>shopping list</td></tr><tr><td><code>ptz_status(…)</code> / <code>ptz_move_to(preset, …)</code> ✎</td><td>pan/tilt cameras: orientation and positions / move to a position</td></tr><tr><td><code>show_on_tv(…)</code> ✎</td><td>show a camera's live image on the TV</td></tr></tbody></table></div>
+<p>Answers follow the system language (English or German).</p>
+<h2 id="zugriff">Access from outside<a class="anchor" href="#zugriff" aria-label="Link to this section">#</a></h2>
+<ul><li>Do <strong>not expose port 8080 directly</strong> to the internet; put a reverse proxy with TLS (e.g. Caddy, Traefik, nginx with Let's Encrypt) or a tunnel (e.g. Cloudflare Tunnel) in front of it.</li><li>Set <code>MCP_ALLOWED_HOSTS</code> to the public host name and enter <code>public_base_url</code> in the settings so that image links in answers are absolute.</li><li>Use API keys over HTTPS only, create separate keys with scope <code>read</code> for agents and revoke keys you no longer need.</li><li>Even a key with <code>write</code> can neither change nor see push targets, the language model address, the location, report delivery or <code>public_base_url</code> – that requires a browser login.</li></ul>
+<blockquote><p>Camera images and item crops are sent to the provider of the AI model your agent uses. To avoid that, use a local model.</p></blockquote></article></div></div>
+</main>
+<footer class="site-footer">
+  <div class="bar">
+    <div class="foot-brand"><svg class="logo" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="6" class="logo-bg"/><path d="M16 26s8-4 8-10V9l-8-3-8 3v7c0 6 8 10 8 10z" class="logo-wire" fill="none" style="stroke-width:2.2" stroke-linejoin="round"/><path d="m12.5 16 2.5 2.5 4.5-4.5" class="logo-wire" fill="none" style="stroke-width:2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><p><strong>VisionGuard</strong> (KI-Videoanalyse) – Self-hosted AI video analytics for network cameras – live on your own GPU, without continuous recording and without a cloud. One docker compose up for the whole stack.</p></div>
+    <p>Documentation under <a href="https://creativecommons.org/licenses/by/4.0/deed.en" rel="license noopener">CC BY 4.0</a>, code under AGPL-3.0-or-later. No cookies, no tracking, no third-party resources.</p>
+    <nav aria-label="Legal and service"><p><a href="../en/contribute.html#license">License</a> · <a href="../en/contribute.html#security">Report a vulnerability</a> · <a href="https://github.com/mupf-dev/vision-guard" rel="noopener">Source code</a> · <a href="../en/search.html">Search</a> · <a href="../en/legal-notice.html">Legal notice</a> · <a href="../en/privacy.html">Privacy policy</a></p></nav>
+  </div>
+</footer>
+<script src="../assets/site.js?v=96e623e7dd" defer></script>
+</body>
+</html>

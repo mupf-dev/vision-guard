@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Funktionen · VisionGuard</title>
+<meta name="description" content="Was VisionGuard kann – Live-Erkennung, Identitäten, Gegenstände, Regeln, Push und Notfälle, virtuelle Sensoren, Zeitmaschine, PTZ, Fernseher, MQTT, Mehrsprachigkeit.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VisionGuard">
+<meta property="og:title" content="Funktionen · VisionGuard">
+<meta property="og:description" content="Was VisionGuard kann – Live-Erkennung, Identitäten, Gegenstände, Regeln, Push und Notfälle, virtuelle Sensoren, Zeitmaschine, PTZ, Fernseher, MQTT, Mehrsprachigkeit.">
+<meta property="og:image" content="https://mupf-dev.github.io/vision-guard/assets/img/live.webp">
+<meta property="og:locale" content="de_DE">
+<meta name="theme-color" content="#0e1115">
+<link rel="canonical" href="funktionen.html">
+<link rel="alternate" hreflang="de" href="funktionen.html">
+<link rel="alternate" hreflang="en" href="en/features.html">
+<link rel="alternate" hreflang="x-default" href="funktionen.html">
+<link rel="stylesheet" href="assets/style.css?v=0a94926303">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="k-page">
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="index.html" aria-label="VisionGuard (KI-Videoanalyse) – Startseite">
+      <svg class="logo" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="6" class="logo-bg"/><path d="M16 26s8-4 8-10V9l-8-3-8 3v7c0 6 8 10 8 10z" class="logo-wire" fill="none" style="stroke-width:2.2" stroke-linejoin="round"/><path d="m12.5 16 2.5 2.5 4.5-4.5" class="logo-wire" fill="none" style="stroke-width:2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-text"><span class="brand-name">VisionGuard</span><span class="brand-sub">KI-Videoanalyse</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="hauptnav">Menü</button>
+    <nav id="hauptnav" class="mainnav" aria-label="Hauptnavigation"><ul><li><a href="index.html">Start</a></li><li><a href="funktionen.html" aria-current="page">Funktionen</a></li><li><a href="oberflaeche.html">Oberfläche</a></li><li><a href="ki-agenten.html">KI-Agenten</a></li><li><a href="sicherheit.html">Sicherheit</a></li><li><a href="doku/index.html">Doku</a></li><li><a href="schnellstart.html">Schnellstart</a></li><li><a href="mitmachen.html">Mitmachen</a></li></ul></nav>
+    <div class="tools">
+      <form class="search" role="search" action="suche.html" method="get">
+        <label for="q" class="sr-only">Suche</label>
+        <input id="q" name="q" type="search" placeholder="Suchen …" autocomplete="off">
+      </form>
+      <a class="lang-switch" href="en/features.html" hreflang="en" lang="en" aria-label="English version of this page"><span aria-hidden="true">EN</span><span class="lang-long" aria-hidden="true">English</span></a>
+    </div>
+  </div>
+</header>
+<main id="inhalt" tabindex="-1">
+<header class="page-head"><div class="wrap"><p class="eyebrow">KI-Videoanalyse</p><h1>Funktionen</h1><p class="lead">Was VisionGuard kann – Live-Erkennung, Identitäten, Gegenstände, Regeln, Push und Notfälle, virtuelle Sensoren, Zeitmaschine, PTZ, Fernseher, MQTT, Mehrsprachigkeit.</p></div></header><div class="page with-toc"><nav class="toc" aria-label="Inhalt dieser Seite"><p class="toc-title">Auf dieser Seite</p><ol><li><a href="#erkennung">Live-Ansicht und Erkennung</a></li><li><a href="#identitaeten">Identitäten</a></li><li><a href="#gegenstaende">Gegenstände</a></li><li><a href="#regeln">Regeln und Aktionen</a></li><li><a href="#push">Benachrichtigungen und Notfälle</a></li><li><a href="#sensoren">Virtuelle Sensoren und Vorräte</a></li><li><a href="#haustiere">Haustiere</a></li><li><a href="#zeitmaschine">Zeitmaschine und „Die Kamera fragen“</a></li><li><a href="#ptz">Schwenkkameras und Fernseher</a></li><li><a href="#anbindung">Anbindung</a></li><li><a href="#verwaltung">Verwaltung</a></li><li><a href="#sprachen">Sprachen</a></li></ol></nav><div class="content"><article class="doc"><p>VisionGuard ist eine selbst gehostete, Docker-basierte Videoanalyse für Netzwerkkameras. Die Streams werden <strong>nicht dauerhaft aufgezeichnet</strong>, sondern live von KI ausgewertet: Objekte, Personen, Tiere und Fahrzeuge werden erkannt, verfolgt und – auf Wunsch – identifiziert. Regeln entscheiden, was passiert: Schnappschuss, Videoclip aus dem RAM-Ringpuffer, Push aufs Handy, MQTT-Nachricht oder Webhook.</p>
+<h2 id="erkennung">Live-Ansicht und Erkennung<a class="anchor" href="#erkennung" aria-label="Link zu diesem Abschnitt">#</a></h2>
+<ul><li><strong>Kachelansicht</strong> mit 1–16 Kameras, Erkennungsrahmen, Zonen und einem Live-Ereignisstrom</li><li><strong>Objekterkennung</strong> mit YOLO11 auf einer NVIDIA-GPU, gebündelt über alle Kameras, Tracking mit ByteTrack</li><li><strong>Ereignisse</strong> mit Filtern, Schnappschüssen, Clips und Statistik</li><li><strong>Kamerazustand:</strong> verdeckt, unscharf, zu dunkel, eingefroren oder verschoben – mit Benachrichtigung</li></ul>
+<h2 id="identitaeten">Identitäten<a class="anchor" href="#identitaeten" aria-label="Link zu diesem Abschnitt">#</a></h2>
+<ul><li><strong>Gesichter</strong> (InsightFace), <strong>Kennzeichen</strong> (fast-alpr) und <strong>Haustiere</strong> (DINOv2-Merkmale)</li><li>Unbekannte bekommen automatisch eine Nummer („Person #12“) und lassen sich später benennen oder zusammenführen.</li><li>Gesichter werden je Track gesammelt und nach Qualität bewertet (Größe, Kopfhaltung, Schärfe); bei Kameras über 1920 px werden sie aus der vollen Auflösung ausgeschnitten.</li><li>Mehrfachauswahl zum Zusammenführen oder Löschen, mit Verlauf und Rückgängig.</li><li>Ein <strong>Nachtlauf</strong> bündelt Bruchstücke, pflegt die Bildergalerie und passt die Schwellen je Person an. Standard ist ein Probelauf mit Vorschau; übernommen wird erst nach Freigabe in den Einstellungen.</li><li><strong>Anwesenheit:</strong> wer gerade wo ist, über Kameras hinweg auch ohne Gesicht (Wiedererkennung, nur im Speicher).</li></ul>
+<h2 id="gegenstaende">Gegenstände<a class="anchor" href="#gegenstaende" aria-label="Link zu diesem Abschnitt">#</a></h2>
+<ul><li>Offenes Vokabular mit YOLOE: 50 Alltagsgegenstände, erweiterbar</li><li>Ortsangaben („wahrscheinlich auf dem Tisch“), Änderungen seit gestern</li><li>Eigene, ganz bestimmte Dinge („mein Schlüsselbund“); Suche auch auf Deutsch</li></ul>
+<h2 id="regeln">Regeln und Aktionen<a class="anchor" href="#regeln" aria-label="Link zu diesem Abschnitt">#</a></h2>
+<p>Eine Regel liest sich wie ein Satz: <em>Wenn eine unbekannte Person die Zone Tor betritt → Schnappschuss, Clip, MQTT.</em></p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Baustein</th><th scope="col">Möglichkeiten</th></tr></thead><tbody><tr><td>Wo</td><td>Kamera, Zone</td></tr><tr><td>Was</td><td>Objektklasse, Konfidenz, Identität (bekannt, unbekannt, bestimmt)</td></tr><tr><td>Wann</td><td>Betreten, Verlassen, Verweilen, Haltung, Geste, Uhrzeit, Sensor; Zeitplan und Abklingzeit</td></tr><tr><td>Bedingungen</td><td>Gegenstand fehlt, Wetter, Sensorzustand</td></tr><tr><td>Aktionen</td><td>Schnappschuss, Clip, MQTT, Webhook, Push, Kamera schwenken, auf dem Fernseher zeigen</td></tr></tbody></table></div>
+<h2 id="push">Benachrichtigungen und Notfälle<a class="anchor" href="#push" aria-label="Link zu diesem Abschnitt">#</a></h2>
+<ul><li><strong>Push</strong> an ntfy oder Pushover, mit Bild und Antwortlinks</li><li><strong>Notfälle</strong> wie ein Sturz („liegt am Boden“) werden wiederholt, bis jemand bestätigt.</li><li><strong>Bitte bestätigen:</strong> Bei unsicheren Erkennungen fragt VisionGuard nach – in der Oberfläche, per Push oder über einen KI-Agenten – und lernt aus der Antwort.</li><li><strong>Haltung, Stürze und Gesten</strong> (Pose-Modell): „liegt am Boden“ als Auslöser, Handzeichen als Schalter</li><li><strong>Tagesbericht</strong> aus einer Vorlage, optional von einem Sprachmodell über einen OpenAI-kompatiblen Endpunkt formuliert – per Push, MQTT, Webhook oder E-Mail</li></ul>
+<h2 id="sensoren">Virtuelle Sensoren und Vorräte<a class="anchor" href="#sensoren" aria-label="Link zu diesem Abschnitt">#</a></h2>
+<p>Bildbereiche werden zu Schaltern: Licht an oder aus über die Helligkeit, Blinken, Referenzbilder, gezählte Gegenstände, Füllstand oder eine Frage an das Vision-Modell (ja/nein, Anzahl bis 3, „leer“). Sensoren dienen als Regelauslöser und -bedingung und stehen per MQTT und MCP bereit. Was zur Neige geht, landet automatisch auf der Einkaufsliste.</p>
+<h2 id="haustiere">Haustiere<a class="anchor" href="#haustiere" aria-label="Link zu diesem Abschnitt">#</a></h2>
+<p>Ein <strong>Tiertagebuch</strong> zählt Besuche an Futter, Wasser und Katzenklo je Zone und vergleicht sie mit dem üblichen Bereich.</p>
+<h2 id="zeitmaschine">Zeitmaschine und „Die Kamera fragen“<a class="anchor" href="#zeitmaschine" aria-label="Link zu diesem Abschnitt">#</a></h2>
+<ul><li><strong>Zeitmaschine:</strong> je Kamera ein optionales Bildgedächtnis (Bildmerkmale und 256-px-Vorschau, kein Video). Die Suche in eigenen Worten („roter Karton im Flur“) liefert Zeiträume mit Filmstreifen – auch über MCP.</li><li><strong>Die Kamera fragen:</strong> Fragen zum aktuellen Bild beantwortet ein lokales Vision-Modell (Moondream, Dienst <code>vlm</code>, optional).</li></ul>
+<h2 id="ptz">Schwenkkameras und Fernseher<a class="anchor" href="#ptz" aria-label="Link zu diesem Abschnitt">#</a></h2>
+<ul><li><strong>PTZ über ONVIF:</strong> Steuerkreuz in der Live-Ansicht, Positionen und Grundstellung direkt dort speichern, zeitgesteuerte Rundgänge, Verfolgen von Personen und Tieren, Regelaktion „Kamera schwenken“. Zonen, Gegenstände und Sensoren gelten für die Grundstellung und pausieren, solange die Kamera woanders hinschaut.</li><li><strong>Live-Bild auf dem Fernseher (DLNA):</strong> Regelaktion „auf dem Fernseher zeigen“ – zum Beispiel Person an der Tür → Kamera 60 Sekunden im Vollbild, danach zurück zum Programm. Getestet mit Samsung (Tizen).</li></ul>
+<h2 id="anbindung">Anbindung<a class="anchor" href="#anbindung" aria-label="Link zu diesem Abschnitt">#</a></h2>
+<ul><li><strong>MQTT</strong> nach außen (z. B. Home Assistant): alle Ereignisse, Zähler je Kamera und Objektklasse, Sensoren. Von außen nur lesend, über einen eigenen Listener.</li><li><strong>REST-API</strong> und <strong>Webhooks</strong>, API-Schlüssel mit den Rechten <code>read</code> und <code>write</code></li><li><strong>MCP-Server</strong> für KI-Agenten – siehe <a href="ki-agenten.html">KI-Agenten</a></li><li><strong>YouTube-Livestreams</strong> als Kameraquelle (öffentliche Stadt- oder Verkehrskameras); der Stream wird nur live ausgewertet, nicht gespeichert.</li></ul>
+<h2 id="verwaltung">Verwaltung<a class="anchor" href="#verwaltung" aria-label="Link zu diesem Abschnitt">#</a></h2>
+<p>Kameras mit Verbindungstest, Zoneneditor, Regeleditor, Einstellungen (Aufbewahrung, Erkennungsschwellen, Nachtlauf, Push-Ziele, Fernseher, MQTT), Systemstatus mit GPU-Auslastung und Modellen.</p>
+<h2 id="sprachen">Sprachen<a class="anchor" href="#sprachen" aria-label="Link zu diesem Abschnitt">#</a></h2>
+<ul><li>Die Oberfläche gibt es auf <strong>Englisch</strong> (Standard) und <strong>Deutsch</strong>. Die Sprache wird je Browser gewählt (Globus im Kopf) und folgt sonst der Browsersprache.</li><li>Die <strong>Systemsprache</strong> gilt für alles, was ohne Browser entsteht: Benachrichtigungen, Tagesbericht, Rückfragen, MQTT-Texte und MCP-Antworten.</li><li>Eine neue Sprache braucht nur Übersetzungsdateien – siehe <a href="mitmachen.html#uebersetzen">Mitmachen</a>.</li></ul></article></div></div>
+</main>
+<footer class="site-footer">
+  <div class="bar">
+    <div class="foot-brand"><svg class="logo" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="6" class="logo-bg"/><path d="M16 26s8-4 8-10V9l-8-3-8 3v7c0 6 8 10 8 10z" class="logo-wire" fill="none" style="stroke-width:2.2" stroke-linejoin="round"/><path d="m12.5 16 2.5 2.5 4.5-4.5" class="logo-wire" fill="none" style="stroke-width:2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><p><strong>VisionGuard</strong> (KI-Videoanalyse) – Selbst gehostete KI-Videoanalyse für Netzwerkkameras – live auf der eigenen GPU, ohne Daueraufzeichnung und ohne Cloud. Ein docker compose up für den ganzen Stack.</p></div>
+    <p>Dokumentation unter <a href="https://creativecommons.org/licenses/by/4.0/deed.de" rel="license noopener">CC BY 4.0</a>, Code unter AGPL-3.0-or-later. Keine Cookies, kein Tracking, keine externen Ressourcen.</p>
+    <nav aria-label="Rechtliches und Service"><p><a href="mitmachen.html#lizenz">Lizenz</a> · <a href="mitmachen.html#sicherheit">Sicherheitslücke melden</a> · <a href="https://github.com/mupf-dev/vision-guard" rel="noopener">Quellcode</a> · <a href="suche.html">Suche</a> · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></p></nav>
+  </div>
+</footer>
+<script src="assets/site.js?v=96e623e7dd" defer></script>
+</body>
+</html>

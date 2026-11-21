@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Architektur · VisionGuard</title>
+<meta name="description" content="Die Dienste von VisionGuard und wie sie zusammenspielen – go2rtc, GPU-Worker, Backend, MQTT, Datenbank, Vision-Modell und MCP-Server.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VisionGuard">
+<meta property="og:title" content="Architektur · VisionGuard">
+<meta property="og:description" content="Die Dienste von VisionGuard und wie sie zusammenspielen – go2rtc, GPU-Worker, Backend, MQTT, Datenbank, Vision-Modell und MCP-Server.">
+<meta property="og:image" content="https://mupf-dev.github.io/vision-guard/assets/img/live.webp">
+<meta property="og:locale" content="de_DE">
+<meta name="theme-color" content="#0e1115">
+<link rel="canonical" href="../doku/architektur.html">
+<link rel="alternate" hreflang="de" href="../doku/architektur.html">
+<link rel="alternate" hreflang="en" href="../en/docs/architecture.html">
+<link rel="alternate" hreflang="x-default" href="../doku/architektur.html">
+<link rel="stylesheet" href="../assets/style.css?v=0a94926303">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="k-doc">
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="../index.html" aria-label="VisionGuard (KI-Videoanalyse) – Startseite">
+      <svg class="logo" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="6" class="logo-bg"/><path d="M16 26s8-4 8-10V9l-8-3-8 3v7c0 6 8 10 8 10z" class="logo-wire" fill="none" style="stroke-width:2.2" stroke-linejoin="round"/><path d="m12.5 16 2.5 2.5 4.5-4.5" class="logo-wire" fill="none" style="stroke-width:2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-text"><span class="brand-name">VisionGuard</span><span class="brand-sub">KI-Videoanalyse</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="hauptnav">Menü</button>
+    <nav id="hauptnav" class="mainnav" aria-label="Hauptnavigation"><ul><li><a href="../index.html">Start</a></li><li><a href="../funktionen.html">Funktionen</a></li><li><a href="../oberflaeche.html">Oberfläche</a></li><li><a href="../ki-agenten.html">KI-Agenten</a></li><li><a href="../sicherheit.html">Sicherheit</a></li><li><a href="../doku/index.html" aria-current="page">Doku</a></li><li><a href="../schnellstart.html">Schnellstart</a></li><li><a href="../mitmachen.html">Mitmachen</a></li></ul></nav>
+    <div class="tools">
+      <form class="search" role="search" action="../suche.html" method="get">
+        <label for="q" class="sr-only">Suche</label>
+        <input id="q" name="q" type="search" placeholder="Suchen …" autocomplete="off">
+      </form>
+      <a class="lang-switch" href="../en/docs/architecture.html" hreflang="en" lang="en" aria-label="English version of this page"><span aria-hidden="true">EN</span><span class="lang-long" aria-hidden="true">English</span></a>
+    </div>
+  </div>
+</header>
+<main id="inhalt" tabindex="-1">
+<header class="page-head"><div class="wrap"><nav class="crumbs" aria-label="Brotkrumen"><ol><li><a href="../index.html">Start</a></li><li><a href="index.html">Dokumentation</a></li><li><span aria-current="page">Architektur</span></li></ol></nav><p class="eyebrow">Konzepte</p><h1>Architektur</h1><p class="lead">Die Dienste von VisionGuard und wie sie zusammenspielen – go2rtc, GPU-Worker, Backend, MQTT, Datenbank, Vision-Modell und MCP-Server.</p><p class="meta">Aufbereitet aus: README und CONTRACT.md im Repository</p></div></header><div class="page with-toc"><nav class="toc" aria-label="Inhalt dieser Seite"><p class="toc-title">Auf dieser Seite</p><ol><li><a href="#ueberblick">Überblick</a></li><li><a href="#dienste">Dienste</a></li><li><a href="#bildweg">Bildweg</a></li><li><a href="#gpu">GPU-Leihe</a></li><li><a href="#oberflaeche">Oberfläche und Proxy</a></li><li><a href="#sprachen">Sprachen</a></li></ol></nav><div class="content"><article class="doc"><p>VisionGuard besteht aus mehreren Docker-Diensten, die ein gemeinsames <code>docker-compose.yml</code> startet. Alle Schnittstellen zwischen den Diensten – MQTT-Themen, REST-Endpunkte, Datenformate – sind in einem verbindlichen Vertrag (<code>CONTRACT.md</code>) beschrieben. Änderungen laufen immer über diesen Vertrag, danach werden alle betroffenen Dienste angepasst.</p>
+<h2 id="ueberblick">Überblick<a class="anchor" href="#ueberblick" aria-label="Link zu diesem Abschnitt">#</a></h2>
+<pre><span class="code-lang">text</span><code class="lang-text"> Kameras (RTSP) ──▶ go2rtc ──WebRTC/MSE──▶ Browser (React-UI, nginx)
+                      │                         ▲  REST + WebSocket
+                      │ RTSP (Substream)        │
+                      ▼                         │
+                 worker (GPU) ──MQTT──▶ mosquitto ◀──▶ backend (FastAPI) ──▶ PostgreSQL (pgvector)
+                 YOLO11, ByteTrack,        ▲           Regeln, Ereignisse,   Medien-Volume
+                 Gesicht/Kennz./Tier,      │ GPU-      Identitäten,          (Schnappschüsse/Clips)
+                 YOLOE-Gegenstände, Pose,  │ Leihe     Gegenstände, Auth
+                 RAM-Ringpuffer für Clips  │                ▲
+                                     vlm (Vision-Modell)    │ REST
+                                                        mcp (KI-Agenten, /mcp)</code></pre>
+<h2 id="dienste">Dienste<a class="anchor" href="#dienste" aria-label="Link zu diesem Abschnitt">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Dienst</th><th scope="col">Technik</th><th scope="col">Aufgabe</th></tr></thead><tbody><tr><td><code>frontend</code></td><td>React 19, TypeScript, Vite, nginx</td><td>Oberfläche und Reverse-Proxy für alle anderen Dienste</td></tr><tr><td><code>backend</code></td><td>Python 3.12, FastAPI, SQLAlchemy, paho-mqtt</td><td>Regeln, Ereignisse, Identitäten, Gegenstände, Benachrichtigungen, Anmeldung</td></tr><tr><td><code>worker</code></td><td>PyTorch 2.5 / CUDA 12.4, Ultralytics YOLO11, supervision, InsightFace, fast-alpr, timm</td><td>Erkennung, Tracking, Identifikation, Ringpuffer für Clips</td></tr><tr><td><code>mcp</code></td><td>MCP-Server (Streamable HTTP)</td><td>Zugang für KI-Agenten unter <code>/mcp</code></td></tr><tr><td><code>vlm</code></td><td>lokales Vision-Modell</td><td>„Die Kamera fragen“ und Bildsensoren; leiht sich die GPU vom Worker (Compose-Profil <code>vlm</code>)</td></tr><tr><td><code>go2rtc</code></td><td>go2rtc</td><td>Restreaming – eine Verbindung je Kamera</td></tr><tr><td><code>mosquitto</code></td><td>MQTT-Broker</td><td>intern 1883 mit vollem Zugriff, nach außen ein eigener, nur lesender Listener</td></tr><tr><td><code>db</code></td><td>PostgreSQL 17 mit pgvector</td><td>Daten, Merkmalsvektoren für Identitäten und Zeitmaschine</td></tr><tr><td><code>testcam</code></td><td>simulierte RTSP-Kameras</td><td>Demodaten (Compose-Profil <code>demo</code>)</td></tr></tbody></table></div>
+<h2 id="bildweg">Bildweg<a class="anchor" href="#bildweg" aria-label="Link zu diesem Abschnitt">#</a></h2>
+<ol><li><strong>Eine Verbindung je Kamera.</strong> go2rtc holt den Haupt- und optional den Substream. Der Browser bekommt das Bild per WebRTC oder MSE, der Worker per RTSP – die Kamera selbst sieht nur einen Abnehmer.</li><li><strong>Erkennung im Stapel.</strong> Der Worker sammelt Bilder aller Kameras und schickt sie gebündelt durch YOLO11. ByteTrack verknüpft die Erkennungen zu Tracks. Je Track laufen bei Bedarf Gesichts-, Kennzeichen- und Tiererkennung, dazu das Pose-Modell und die Gegenstandserkennung mit offenem Vokabular.</li><li><strong>Ringpuffer statt Aufzeichnung.</strong> Die letzten Sekunden jeder Kamera liegen in einem RAM-Puffer (tmpfs, Größe <code>BUFFER_SIZE</code>). Nur wenn eine Regel einen Clip verlangt, wird daraus eine Datei.</li><li><strong>Ereignisse über MQTT.</strong> Der Worker meldet Tracks, Erkennungen und Zustände an den Broker; das Backend abonniert sie, speichert Ereignisse und wertet die Regeln aus.</li><li><strong>Aktionen.</strong> Das Backend erzeugt Schnappschüsse und Clips, verschickt Push-Nachrichten, veröffentlicht MQTT-Texte, ruft Webhooks auf, schwenkt Kameras oder zeigt ein Bild auf dem Fernseher.</li></ol>
+<h2 id="gpu">GPU-Leihe<a class="anchor" href="#gpu" aria-label="Link zu diesem Abschnitt">#</a></h2>
+<p>Worker und Vision-Modell teilen sich eine GPU. Fragt jemand die Kamera oder misst ein Bildsensor, leiht sich der Dienst <code>vlm</code> die GPU kurz vom Worker aus. So bleibt die Erkennung auch auf einer einzelnen Grafikkarte flüssig.</p>
+<h2 id="oberflaeche">Oberfläche und Proxy<a class="anchor" href="#oberflaeche" aria-label="Link zu diesem Abschnitt">#</a></h2>
+<p>nginx im Dienst <code>frontend</code> liefert die React-Oberfläche aus und leitet <code>/api</code>, den WebSocket, die Streams von go2rtc und <code>/mcp</code> an die jeweiligen Dienste weiter. Nach außen ist damit nur ein Port nötig (<code>HTTP_PORT</code>, Standard 8080).</p>
+<h2 id="sprachen">Sprachen<a class="anchor" href="#sprachen" aria-label="Link zu diesem Abschnitt">#</a></h2>
+<p>Oberfläche, Backend-Texte und MCP-Antworten sind übersetzbar. Die Oberfläche wählt die Sprache je Browser, alles ohne Browser (Benachrichtigungen, Berichte, MQTT, MCP) folgt der Systemsprache.</p></article><nav class="pager" aria-label="Weitere Seiten"><span></span></nav></div></div>
+</main>
+<footer class="site-footer">
+  <div class="bar">
+    <div class="foot-brand"><svg class="logo" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="6" class="logo-bg"/><path d="M16 26s8-4 8-10V9l-8-3-8 3v7c0 6 8 10 8 10z" class="logo-wire" fill="none" style="stroke-width:2.2" stroke-linejoin="round"/><path d="m12.5 16 2.5 2.5 4.5-4.5" class="logo-wire" fill="none" style="stroke-width:2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><p><strong>VisionGuard</strong> (KI-Videoanalyse) – Selbst gehostete KI-Videoanalyse für Netzwerkkameras – live auf der eigenen GPU, ohne Daueraufzeichnung und ohne Cloud. Ein docker compose up für den ganzen Stack.</p></div>
+    <p>Dokumentation unter <a href="https://creativecommons.org/licenses/by/4.0/deed.de" rel="license noopener">CC BY 4.0</a>, Code unter AGPL-3.0-or-later. Keine Cookies, kein Tracking, keine externen Ressourcen.</p>
+    <nav aria-label="Rechtliches und Service"><p><a href="../mitmachen.html#lizenz">Lizenz</a> · <a href="../mitmachen.html#sicherheit">Sicherheitslücke melden</a> · <a href="https://github.com/mupf-dev/vision-guard" rel="noopener">Quellcode</a> · <a href="../suche.html">Suche</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></p></nav>
+  </div>
+</footer>
+<script src="../assets/site.js?v=96e623e7dd" defer></script>
+</body>
+</html>

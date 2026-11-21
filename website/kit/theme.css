@@ -1,0 +1,29 @@
+/* SPDX-FileCopyrightText: 2026 site-kit contributors
+   SPDX-License-Identifier: AGPL-3.0-or-later
+   Akzent vision-guard: Cyan, abgeleitet vom Türkis der Seite (#2dd4bf), Richtung Blau verschoben gegen BYOC-Petrol. Prüfen: python3 tools/contrast.py */
+:root {
+  --accent: #0e7490;
+  --accent-hover: #155e75;
+  --on-accent: #ffffff;
+  --accent-text: #0c6b85;
+  --accent-soft: #dcf3f8;
+  --accent-soft-fg: #0b5468;
+  --focus: #0e7490;
+  --h-accent: #22d3ee;
+  --h-accent-text: #67e8f9;
+  --h-on-accent: #03202a;
+  --h-soft: #0b2a33;
+  --h-soft-fg: #a5f3fc;
+  --h-glow: 34 211 238;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent: #22d3ee;
+    --accent-hover: #67e8f9;
+    --on-accent: #03202a;
+    --accent-text: #67e8f9;
+    --accent-soft: #0b2a33;
+    --accent-soft-fg: #a5f3fc;
+    --focus: #67e8f9;
+  }
+}

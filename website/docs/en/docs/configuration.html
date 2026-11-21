@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configuration · VisionGuard</title>
+<meta name="description" content="The settings in .env – ports, login, keys, demo, Compose profiles, MQTT, ring buffer, time zone and MCP hosts.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VisionGuard">
+<meta property="og:title" content="Configuration · VisionGuard">
+<meta property="og:description" content="The settings in .env – ports, login, keys, demo, Compose profiles, MQTT, ring buffer, time zone and MCP hosts.">
+<meta property="og:image" content="https://mupf-dev.github.io/vision-guard/assets/img/live.webp">
+<meta property="og:locale" content="en_US">
+<meta name="theme-color" content="#0e1115">
+<link rel="canonical" href="../../en/docs/configuration.html">
+<link rel="alternate" hreflang="de" href="../../doku/konfiguration.html">
+<link rel="alternate" hreflang="en" href="../../en/docs/configuration.html">
+<link rel="alternate" hreflang="x-default" href="../../doku/konfiguration.html">
+<link rel="stylesheet" href="../../assets/style.css?v=0a94926303">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="k-doc">
+<a class="skip" href="#inhalt">Skip to content</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="../../en/index.html" aria-label="VisionGuard (KI-Videoanalyse) – Home">
+      <svg class="logo" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="6" class="logo-bg"/><path d="M16 26s8-4 8-10V9l-8-3-8 3v7c0 6 8 10 8 10z" class="logo-wire" fill="none" style="stroke-width:2.2" stroke-linejoin="round"/><path d="m12.5 16 2.5 2.5 4.5-4.5" class="logo-wire" fill="none" style="stroke-width:2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-text"><span class="brand-name">VisionGuard</span><span class="brand-sub">KI-Videoanalyse</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="hauptnav">Menu</button>
+    <nav id="hauptnav" class="mainnav" aria-label="Main navigation"><ul><li><a href="../../en/index.html">Home</a></li><li><a href="../../en/features.html">Features</a></li><li><a href="../../en/interface.html">Interface</a></li><li><a href="../../en/ai-agents.html">AI agents</a></li><li><a href="../../en/security.html">Security</a></li><li><a href="../../en/docs/index.html" aria-current="page">Docs</a></li><li><a href="../../en/quickstart.html">Quickstart</a></li><li><a href="../../en/contribute.html">Contribute</a></li></ul></nav>
+    <div class="tools">
+      <form class="search" role="search" action="../../en/search.html" method="get">
+        <label for="q" class="sr-only">Search</label>
+        <input id="q" name="q" type="search" placeholder="Search …" autocomplete="off">
+      </form>
+      <a class="lang-switch" href="../../doku/konfiguration.html" hreflang="de" lang="de" aria-label="Deutsche Fassung dieser Seite"><span aria-hidden="true">DE</span><span class="lang-long" aria-hidden="true">Deutsch</span></a>
+    </div>
+  </div>
+</header>
+<main id="inhalt" tabindex="-1">
+<header class="page-head"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="index.html">Docs</a></li><li><span aria-current="page">Configuration</span></li></ol></nav><p class="eyebrow">Operations</p><h1>Configuration</h1><p class="lead">The settings in .env – ports, login, keys, demo, Compose profiles, MQTT, ring buffer, time zone and MCP hosts.</p><p class="meta">Adapted from: README in the repository</p></div></header><div class="page with-toc"><nav class="toc" aria-label="Contents of this page"><p class="toc-title">On this page</p><ol><li><a href="#variablen">Variables</a></li><li><a href="#ohne-demo">Running without the demo</a></li><li><a href="#ringpuffer">Sizing the ring buffer</a></li><li><a href="#aussen">Access from outside</a></li><li><a href="#datenschutz">Privacy-related settings</a></li></ol></nav><div class="content"><article class="doc"><p>The basic settings live in the <code>.env</code> file in the root directory (template: <code>.env.example</code>). Everything else – cameras, zones, rules, retention, push targets, TV – is configured in the interface under <em>Administration</em>.</p>
+<h2 id="variablen">Variables<a class="anchor" href="#variablen" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Variable</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>HTTP_PORT</code></td><td><code>8080</code></td><td>port of the user interface</td></tr><tr><td><code>ADMIN_USER</code> / <code>ADMIN_PASSWORD</code></td><td><code>admin</code> / <code>admin</code></td><td>login. With a weak password only from private networks; at most 5 failed attempts per minute and IP</td></tr><tr><td><code>SECRET_KEY</code></td><td><code>change-me-please</code></td><td>signs session cookies, API key hashes and media links. <strong>Required:</strong> at least 32 characters, otherwise the backend does not start</td></tr><tr><td><code>POSTGRES_PASSWORD</code></td><td><code>vg</code></td><td>database</td></tr><tr><td><code>DEMO_CAMERAS</code></td><td><code>1</code></td><td>create demo cameras on first start</td></tr><tr><td><code>COMPOSE_PROFILES</code></td><td><code>demo</code></td><td>starts the <code>testcam</code> service; <code>demo,vlm</code> also starts the vision model</td></tr><tr><td><code>MQTT_PORT</code></td><td><code>1883</code></td><td>external MQTT port (anonymous, <strong>read-only</strong>; writing only inside the Docker network)</td></tr><tr><td><code>VG_PUBLIC_DOCS</code></td><td><code>0</code></td><td><code>1</code> = API docs at <code>/api/docs</code> without login</td></tr><tr><td><code>BUFFER_SIZE</code></td><td><code>1g</code></td><td>RAM (tmpfs) for the clip ring buffer</td></tr><tr><td><code>TZ</code></td><td><code>Europe/Berlin</code></td><td>time zone for schedules</td></tr><tr><td><code>MCP_ALLOWED_HOSTS</code></td><td>empty</td><td>allowed host names for <code>/mcp</code>, comma-separated (e.g. <code>vg.example.org,localhost</code>); empty = no check</td></tr></tbody></table></div>
+<p>More worker variables (models, batch size, hardware decoding with NVDEC) are described in <code>worker/README.md</code> in the repository.</p>
+<h2 id="ohne-demo">Running without the demo<a class="anchor" href="#ohne-demo" aria-label="Link to this section">#</a></h2>
+<pre><span class="code-lang">sh</span><code class="lang-sh">DEMO_CAMERAS=0
+COMPOSE_PROFILES=</code></pre>
+<p>To use the vision model, set <code>COMPOSE_PROFILES=vlm</code>. Without this profile, “Ask the camera” and the image sensors are missing after a restart.</p>
+<h2 id="ringpuffer">Sizing the ring buffer<a class="anchor" href="#ringpuffer" aria-label="Link to this section">#</a></h2>
+<p><code>BUFFER_SIZE</code> sets how much memory (tmpfs) the worker may reserve for the last seconds of all cameras. Clips are cut from this buffer when a rule asks for them. Increase the value for many or high-resolution cameras.</p>
+<h2 id="aussen">Access from outside<a class="anchor" href="#aussen" aria-label="Link to this section">#</a></h2>
+<ul><li>Do not expose <code>HTTP_PORT</code> directly to the internet; put it behind a reverse proxy with TLS or a tunnel.</li><li>Set <code>MCP_ALLOWED_HOSTS</code> to the public name and enter <code>public_base_url</code> (e.g. <code>https://vg.example.org</code>) in the settings so that image links in answers are absolute.</li><li>Leave <code>VG_PUBLIC_DOCS</code> at <code>0</code>.</li></ul>
+<h2 id="datenschutz">Privacy-related settings<a class="anchor" href="#datenschutz" aria-label="Link to this section">#</a></h2>
+<p>Under <em>Administration → Settings</em> and per camera:</p>
+<ul><li>switch identification (faces, plates) on or off per camera</li><li>separate retention periods for events, media (snapshots and clips), items, time machine, notifications, sensor data and camera questions</li><li>switch the time machine on or off per camera</li><li>cloud models must be explicitly enabled per camera</li></ul>
+<p>More under <a href="../security.html">Privacy &amp; security</a>.</p></article><nav class="pager" aria-label="More pages"><span></span></nav></div></div>
+</main>
+<footer class="site-footer">
+  <div class="bar">
+    <div class="foot-brand"><svg class="logo" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="6" class="logo-bg"/><path d="M16 26s8-4 8-10V9l-8-3-8 3v7c0 6 8 10 8 10z" class="logo-wire" fill="none" style="stroke-width:2.2" stroke-linejoin="round"/><path d="m12.5 16 2.5 2.5 4.5-4.5" class="logo-wire" fill="none" style="stroke-width:2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><p><strong>VisionGuard</strong> (KI-Videoanalyse) – Self-hosted AI video analytics for network cameras – live on your own GPU, without continuous recording and without a cloud. One docker compose up for the whole stack.</p></div>
+    <p>Documentation under <a href="https://creativecommons.org/licenses/by/4.0/deed.en" rel="license noopener">CC BY 4.0</a>, code under AGPL-3.0-or-later. No cookies, no tracking, no third-party resources.</p>
+    <nav aria-label="Legal and service"><p><a href="../../en/contribute.html#license">License</a> · <a href="../../en/contribute.html#security">Report a vulnerability</a> · <a href="https://github.com/mupf-dev/vision-guard" rel="noopener">Source code</a> · <a href="../../en/search.html">Search</a> · <a href="../../en/legal-notice.html">Legal notice</a> · <a href="../../en/privacy.html">Privacy policy</a></p></nav>
+  </div>
+</footer>
+<script src="../../assets/site.js?v=96e623e7dd" defer></script>
+</body>
+</html>
